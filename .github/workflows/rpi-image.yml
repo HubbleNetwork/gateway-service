@@ -86,12 +86,12 @@ jobs:
           fi
 
       - name: Checkout gateway-service
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: gateway-service
 
       - name: Checkout rpi-image-gen
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: raspberrypi/rpi-image-gen
           ref: ${{ env.RIG_REF }}
@@ -182,7 +182,7 @@ jobs:
           ls -l dist
 
       - name: Upload build artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ steps.pkg.outputs.label }}
           path: dist/*
@@ -190,7 +190,7 @@ jobs:
 
       - name: Attach to release (tag builds)
         if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           # Upload only this device's files. The matrix jobs run in parallel and
           # share one release, so uploading the identically-named build metadata
